@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User account information and roles",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "displayName": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Test": {
+      "title": "MCQ Test",
+      "description": "A test containing multiple MCQ questions",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "timeLimit": { "type": "number" },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "number" },
+        "createdBy": { "type": "string" }
+      }
+    },
+    "Blog": {
+      "title": "Blog Post",
+      "description": "Educational articles",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string", "enum": ["BJS", "BBC"] },
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "createdAt": { "type": "number" }
+      }
+    },
+    "TestResult": {
+      "title": "Test Result",
+      "description": "Student performance in a test",
+      "type": "object",
+      "properties": {
+        "testId": { "type": "string" },
+        "testTitle": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentId": { "type": "string" },
+        "score": { "type": "number" },
+        "total": { "type": "number" },
+        "answers": { "type": "array" },
+        "submittedAt": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "UserProfile", "description": "User profiles" },
+    "/tests/{testId}": { "schema": "Test", "description": "MCQ tests" },
+    "/blogs/{blogId}": { "schema": "Blog", "description": "Blog posts" },
+    "/results/{resultId}": { "schema": "TestResult", "description": "Student test results" }
+  }
+}
